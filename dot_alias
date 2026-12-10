@@ -14,18 +14,20 @@ alias cls='clear'
 alias s='sudo '
 alias sudo='sudo '
 alias se='sudoedit '
-shutdown() {
+shutdown() (
+    sudo -v
     trap 'echo "Cancelled."; exit 130' INT
     echo "Preparing shutdown in 5 seconds... Press Ctrl-C to cancel."
     sleep 5
     sudo shutdown now
-}
-reboot() {
+)
+reboot() (
+    sudo -v
     trap 'echo "Cancelled."; exit 130' INT
     echo "Preparing reboot in 5 seconds... Press Ctrl-C to cancel."
     sleep 5
     sudo shutdown --reboot now
-}
+)   
 alias pubip='curl ifconfig.co/'
 
 

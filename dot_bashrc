@@ -1,9 +1,11 @@
+# If not running interactively, don't do anything
+[[ $- == *i* ]] || return
+
 # Load homebrew if it exists
 [ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-# Load alias and profile
+# Load alias
 source $HOME/.alias
-source $HOME/.profile
 
 # History control
 export HISTCONTROL=ignoreboth
